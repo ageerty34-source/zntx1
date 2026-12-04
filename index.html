@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#090b15">
+  <title>إدارة Zyntorix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="api-config.js"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <div class="admin-ambient ambient-a"></div><div class="admin-ambient ambient-b"></div>
+  <header class="admin-header">
+    <a class="brand" href="#"><span class="brand-mark">Z</span><span>Zyntorix<span class="brand-dot">.</span></span></a>
+    <span class="header-label"><i></i> CONTROL CENTER / 2050</span>
+    <button id="logoutButton" class="logout-button" type="button" hidden>تسجيل الخروج</button>
+  </header>
+  <main class="admin-shell">
+    <section class="login-card" id="loginView">
+      <div class="login-icon">Z<span>×</span></div>
+      <div class="eyebrow">مساحة خاصة بالمصرّح لهم فقط</div>
+      <h1>تسجيل الدخول</h1>
+      <p class="login-copy">ادخل إلى لوحة إدارة محتوى Zyntorix.</p>
+      <form id="loginForm">
+        <label>اسم المستخدم<input id="loginUsername" type="text" autocomplete="username" placeholder="اسم المستخدم" required></label>
+        <label>كلمة المرور<input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••••" required></label>
+        <button class="primary-button" type="submit">دخول آمن <span>←</span></button>
+      </form>
+      <p class="login-footnote">يلزم إعداد واجهة API وتفعيل التحقق من الحساب على الخادم.</p>
+    </section>
+
+    <section class="dashboard" id="dashboardView" hidden>
+      <div class="page-intro"><div><div class="eyebrow">إدارة المحتوى</div><h1>مرحباً بك في <span class="gradient-text">المركز.</span></h1></div><div class="connection-badge"><i></i> اتصال مشفر بالخادم</div></div>
+      <div class="notice"><b>تنبيه أمان</b><span>صفحة الإدارة مستقلة ولا يوجد لها رابط في الموقع العام. حماية البيانات وتقييد التعديل تتم من خلال الخادم وواجهة API المشتركة.</span></div>
+      <div class="dashboard-grid">
+        <section class="admin-card wide-card">
+          <div class="card-heading"><div><span class="card-index">01</span><h2>الصفحة الرئيسية</h2></div><span class="card-caption">HERO CONTENT</span></div>
+          <form id="heroForm" class="form-grid">
+            <label>العنوان الرئيسي<input id="heroTitle" maxlength="120" required></label>
+            <label>الوصف<textarea id="heroSubtitle" rows="3" maxlength="300" required></textarea></label>
+            <button class="primary-button" type="submit">حفظ التعديلات <span>↗</span></button>
+          </form>
+        </section>
+        <section class="admin-card">
+          <div class="card-heading"><div><span class="card-index">02</span><h2>إضافة برنامج</h2></div><span class="card-caption">PRODUCTS</span></div>
+          <form id="programForm">
+            <label>اسم البرنامج<input id="programName" maxlength="80" placeholder="مثال: ZynFlow" required></label>
+            <label>وصف مختصر<textarea id="programDescription" rows="3" maxlength="250" required></textarea></label>
+            <label>التصنيف<input id="programCategory" maxlength="40" placeholder="إنتاجية / تصميم / AI"></label>
+            <label>ملف البرنامج<input id="programFile" type="file"></label>
+            <div class="separator"><span>أو رابط تنزيل مباشر</span></div>
+            <label>رابط البرنامج<input id="programUrl" type="url" placeholder="https://.../app.zip"></label>
+            <button class="primary-button" type="submit">إضافة البرنامج <span>＋</span></button>
+          </form>
+        </section>
+        <section class="admin-card">
+          <div class="card-heading"><div><span class="card-index">03</span><h2>منشور جديد</h2></div><span class="card-caption">NEWS</span></div>
+          <form id="postForm">
+            <label>عنوان المنشور<input id="postTitle" maxlength="120" required></label>
+            <label>نص المنشور<textarea id="postBody" rows="5" maxlength="1000" required></textarea></label>
+            <label>التصنيف<input id="postCategory" maxlength="40" placeholder="أخبار / تحديثات"></label>
+            <button class="primary-button" type="submit">نشر الآن <span>↗</span></button>
+          </form>
+        </section>
+        <section class="admin-card wide-card">
+          <div class="card-heading"><div><span class="card-index">04</span><h2>المحتوى المنشور</h2></div><button id="refreshButton" class="refresh-button" type="button">تحديث القائمة ↻</button></div>
+          <div class="content-management">
+            <div><h3>البرامج</h3><div id="programList" class="managed-list"></div></div>
+            <div><h3>المنشورات</h3><div id="postList" class="managed-list"></div></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
